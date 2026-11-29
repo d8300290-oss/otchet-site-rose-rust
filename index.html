@@ -1,0 +1,320 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#07090c">
+  <meta name="description" content="Rose — отчёт старшего модератора.">
+  <title>Rose · Отчёт — Старший модератор</title>
+  <link rel="icon" href="assets/rose-favicon.png" type="image/png">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <svg class="svg-sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-calendar" viewBox="0 0 256 256"><path d="M168,152a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h64A8,8,0,0,1,168,152Zm-8-40H96a8,8,0,0,0,0,16h64a8,8,0,0,0,0-16Zm56-64V216a16,16,0,0,1-16,16H56a16,16,0,0,1-16-16V48A16,16,0,0,1,56,32H92.26a47.92,47.92,0,0,1,71.48,0H200A16,16,0,0,1,216,48ZM96,64h64a32,32,0,0,0-64,0ZM200,48H173.25A47.93,47.93,0,0,1,176,64v8a8,8,0,0,1-8,8H88a8,8,0,0,1-8-8V64a47.93,47.93,0,0,1,2.75-16H56V216H200Z"/></symbol>
+    <symbol id="i-download" viewBox="0 0 256 256"><path d="M228,144v64a12,12,0,0,1-12,12H40a12,12,0,0,1-12-12V144a12,12,0,0,1,24,0v52H204V144a12,12,0,0,1,24,0Zm-108.49,8.49a12,12,0,0,0,17,0l40-40a12,12,0,0,0-17-17L140,115V32a12,12,0,0,0-24,0v83L96.49,95.51a12,12,0,0,0-17,17Z"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 256 256"><path d="M216,32H88a8,8,0,0,0-8,8V80H40a8,8,0,0,0-8,8V216a8,8,0,0,0,8,8H168a8,8,0,0,0,8-8V176h40a8,8,0,0,0,8-8V40A8,8,0,0,0,216,32ZM160,208H48V96H160Zm48-48H176V88a8,8,0,0,0-8-8H96V48H208Z"/></symbol>
+    <symbol id="i-x" viewBox="0 0 256 256"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 256 256"><path d="M216,48H176V40a24,24,0,0,0-24-24H104A24,24,0,0,0,80,40v8H40a8,8,0,0,0,0,16h8V208a16,16,0,0,0,16,16H192a16,16,0,0,0,16-16V64h8a8,8,0,0,0,0-16ZM96,40a8,8,0,0,1,8-8h48a8,8,0,0,1,8,8v8H96Zm96,168H64V64H192ZM112,104v64a8,8,0,0,1-16,0V104a8,8,0,0,1,16,0Zm48,0v64a8,8,0,0,1-16,0V104a8,8,0,0,1,16,0Z"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 256 256"><path d="M228,128a12,12,0,0,1-12,12H140v76a12,12,0,0,1-24,0V140H40a12,12,0,0,1,0-24h76V40a12,12,0,0,1,24,0v76h76A12,12,0,0,1,228,128Z"/></symbol>
+    <symbol id="i-image" viewBox="0 0 256 256"><path d="M208,32H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM48,48H208v77.38l-24.69-24.7a16,16,0,0,0-22.62,0L53.37,208H48ZM208,208H76l96-96,36,36v60ZM96,120A24,24,0,1,0,72,96,24,24,0,0,0,96,120Zm0-32a8,8,0,1,1-8,8A8,8,0,0,1,96,88Z"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 256 256"><path d="M227.31,73.37,182.63,28.68a16,16,0,0,0-22.63,0L36.69,152A15.86,15.86,0,0,0,32,163.31V208a16,16,0,0,0,16,16H92.69A15.86,15.86,0,0,0,104,219.31L227.31,96a16,16,0,0,0,0-22.63ZM92.69,208H48V163.31l88-88L180.69,120ZM192,108.68,147.31,64l24-24L216,84.68Z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 256 256"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 256 256"><path d="M236.8,188.09,149.35,36.22a24.76,24.76,0,0,0-42.7,0L19.2,188.09a23.51,23.51,0,0,0,0,23.72A24.35,24.35,0,0,0,40.55,224h174.9a24.35,24.35,0,0,0,21.33-12.19A23.51,23.51,0,0,0,236.8,188.09ZM120,104a8,8,0,0,1,16,0v40a8,8,0,0,1-16,0Zm8,88a12,12,0,1,1,12-12A12,12,0,0,1,128,192Z"/></symbol>
+    <symbol id="i-info" viewBox="0 0 256 256"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm16-40a8,8,0,0,1-8,8,16,16,0,0,1-16-16V128a8,8,0,0,1,0-16,16,16,0,0,1,16,16v40A8,8,0,0,1,144,176ZM112,84a12,12,0,1,1,12,12A12,12,0,0,1,112,84Z"/></symbol>
+  </svg>
+
+  <div class="app">
+    <header class="header">
+      <div class="brand">
+        <div class="brand-mark">
+          <img class="brand-logo" alt="Rose" src="assets/rose-logo.png">
+          <h1>Rose</h1>
+        </div>
+        <p>Должность: <select class="role-inline" id="roleSelect" aria-label="Должность" title="Выберите должность"><option value="Старший модератор">Старший модератор</option></select> · сводки 14 / 30 числа</p>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="btn" id="summaryBtn">
+          <svg class="icon" aria-hidden="true"><use href="#i-calendar"></use></svg>
+          <span>Сводка периода</span>
+        </button>
+        <button type="button" class="btn btn-primary" id="downloadBtn">
+          <svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg>
+          <span>Скачать .txt</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="period-banner" id="periodBanner">
+      <div>
+        <strong id="periodRange">Период</strong>
+        <span id="reportCountdown">До отчёта: —</span>
+      </div>
+      <span id="reportDayLabel">отчёт: —</span>
+    </div>
+
+    <div class="stats">
+      <div class="stat accent">
+        <div class="stat-label">Всего за период</div>
+        <div class="stat-value" id="statTotal">0</div>
+        <div class="stat-hint">действий записано</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Баны / муты</div>
+        <div class="stat-value"><span id="statBans">0</span><span style="color: var(--fg-faint); font-size: 16px;"> / </span><span id="statMutes">0</span></div>
+        <div class="stat-hint">баны · муты</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Тикеты / Заявки</div>
+        <div class="stat-value"><span id="statTickets">0</span><span style="color: var(--fg-faint); font-size: 16px;"> / </span><span id="statApps">0</span></div>
+        <div class="stat-hint">тикеты · заявки</div>
+      </div>
+    </div>
+
+    <div class="cat-pills" id="catPills"></div>
+
+    <div class="layout">
+      <aside class="panel">
+        <div class="form-head">
+          <h2 class="panel-title" id="formTitle">Новая запись</h2>
+          <button type="button" class="add-inline" id="cancelEditBtn" hidden>Отменить редактирование</button>
+        </div>
+        <form class="form" id="entryForm" novalidate>
+          <div class="field">
+            <label for="discord">Discord (для отчёта)</label>
+            <input id="discord" placeholder="@username" value="@who?" autocomplete="off" spellcheck="false" maxlength="64">
+          </div>
+
+          <div class="row-3">
+            <div class="field">
+              <label for="date">Дата</label>
+              <input id="date" type="date" required>
+            </div>
+            <div class="field">
+              <label for="time">Время</label>
+              <input id="time" type="time">
+            </div>
+            <div class="field">
+              <label for="ticket">Тикет №</label>
+              <input id="ticket" placeholder="опц." maxlength="24" autocomplete="off">
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="field-label-row">
+              <label for="category">Категория</label>
+              <button type="button" class="add-inline" id="addCategoryBtn">
+                <svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg>
+                <span>Добавить категорию</span>
+              </button>
+            </div>
+            <select id="category"></select>
+            <p class="field-error" id="categoryError"></p>
+          </div>
+
+          <div class="field">
+            <div class="field-label-row">
+              <label for="outcome">Результат</label>
+              <button type="button" class="add-inline" id="addResultBtn">
+                <svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg>
+                <span>Добавить результат</span>
+              </button>
+            </div>
+            <select id="outcome"></select>
+            <p class="field-error" id="outcomeError"></p>
+          </div>
+
+          <div class="field">
+            <label for="title">Кратко</label>
+            <input id="title" placeholder="Например: Разбан — игрок чист" maxlength="120" autocomplete="off">
+          </div>
+
+          <div class="field">
+            <label for="details">Подробности</label>
+            <textarea id="details" placeholder="Вердикт, причина, детали…" maxlength="1000"></textarea>
+          </div>
+
+          <div class="field">
+            <label>Док-ва / скрины (необяз.)</label>
+            <div class="photo-zone" id="photoZone">
+              <label class="photo-zone-label">
+                <svg class="icon" aria-hidden="true"><use href="#i-image"></use></svg>
+                <span>Добавить фото · до 4 шт.</span>
+                <input id="photoInput" accept="image/*" multiple type="file">
+              </label>
+              <div class="photo-list" id="photoList"></div>
+            </div>
+            <p class="hint">Сжимаются автоматически · хранятся локально</p>
+          </div>
+
+          <button type="submit" class="btn btn-primary" id="submitBtn">
+            <svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg>
+            <span>Добавить в отчёт</span>
+          </button>
+        </form>
+      </aside>
+
+      <section>
+        <div class="feed-head">
+          <h2 class="panel-title" style="margin: 0;">Лента</h2>
+          <div class="feed-tools">
+            <div class="tabs">
+              <button type="button" class="tab active" id="tabPeriod">Текущий период</button>
+              <button type="button" class="tab" id="tabAll">Всё</button>
+            </div>
+            <button type="button" class="btn btn-icon btn-ghost btn-danger clear-all-btn" id="clearAllBtn" title="Очистить все записи" aria-label="Очистить все записи">
+              <svg class="icon" aria-hidden="true"><use href="#i-trash"></use></svg>
+            </button>
+          </div>
+        </div>
+        <div id="feedList"></div>
+      </section>
+    </div>
+  </div>
+
+  <div class="overlay" id="summaryOverlay" hidden>
+    <div class="modal">
+      <div class="modal-head">
+        <h2 id="summaryTitle">Сводка</h2>
+        <button type="button" class="btn btn-icon btn-ghost" id="summaryCloseTop" aria-label="Закрыть">
+          <svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <pre class="report-pre" id="reportPreview"></pre>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn" id="summaryClose">Закрыть</button>
+        <button type="button" class="btn" id="copyReportBtn">
+          <svg class="icon" aria-hidden="true"><use href="#i-copy"></use></svg>
+          <span>Копировать</span>
+        </button>
+        <button type="button" class="btn btn-primary" id="downloadReportBtn">
+          <svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg>
+          <span>Скачать .txt</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="overlay" id="categoryOverlay" hidden>
+    <div class="modal">
+      <div class="modal-head">
+        <h2>Новая категория</h2>
+        <button type="button" class="btn btn-icon btn-ghost" id="categoryClose" aria-label="Закрыть">
+          <svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg>
+        </button>
+      </div>
+      <form id="categoryForm" novalidate>
+        <div class="modal-body">
+          <div class="form">
+            <div class="field">
+              <label for="newCategoryName">Название категории</label>
+              <input id="newCategoryName" placeholder="Например: Тикет поддержки" maxlength="40" autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="newCategoryColor">Цвет категории</label>
+              <div class="color-row">
+                <input class="color-input" id="newCategoryColor" type="color" value="#5b9bff" aria-label="Выбрать цвет категории">
+                <div class="color-swatches" id="colorSwatches"></div>
+              </div>
+              <p class="field-help">Цвет будет использоваться в ленте и сводке.</p>
+            </div>
+            <div class="field">
+              <label for="newCategoryOutcome">Первый результат</label>
+              <input id="newCategoryOutcome" placeholder="Например: Помощь оказана" maxlength="60" autocomplete="off">
+            </div>
+            <p class="modal-error" id="categoryModalError"></p>
+          </div>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn" id="categoryCancel">Отмена</button>
+          <button type="submit" class="btn btn-primary">Добавить категорию</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="overlay" id="resultOverlay" hidden>
+    <div class="modal">
+      <div class="modal-head">
+        <h2>Новый результат</h2>
+        <button type="button" class="btn btn-icon btn-ghost" id="resultClose" aria-label="Закрыть">
+          <svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg>
+        </button>
+      </div>
+      <form id="resultForm" novalidate>
+        <div class="modal-body">
+          <div class="form">
+            <div class="field">
+              <label>Категория</label>
+              <div class="category-context" id="resultCategoryContext"></div>
+            </div>
+            <div class="field">
+              <label for="newOutcomeName">Название результата</label>
+              <input id="newOutcomeName" placeholder="Например: Помощь оказана" maxlength="60" autocomplete="off">
+            </div>
+            <p class="modal-error" id="resultModalError"></p>
+          </div>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn" id="resultCancel">Отмена</button>
+          <button type="submit" class="btn btn-primary">Добавить результат</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="overlay" id="confirmOverlay" hidden>
+    <div class="modal confirm-modal">
+      <div class="modal-head">
+        <h2 id="confirmTitle">Очистить отчёт?</h2>
+        <button type="button" class="btn btn-icon btn-ghost" id="confirmClose" aria-label="Закрыть">
+          <svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p class="confirm-text" id="confirmText">Все записи будут удалены.</p>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn" id="confirmCancel">Отмена</button>
+        <button type="button" class="btn btn-danger-solid" id="confirmAccept">Очистить</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="overlay" id="roleOverlay" hidden>
+    <div class="modal confirm-modal">
+      <div class="modal-head">
+        <h2>Своя должность</h2>
+        <button type="button" class="btn btn-icon btn-ghost" id="roleClose" aria-label="Закрыть">
+          <svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg>
+        </button>
+      </div>
+      <form id="roleForm" novalidate>
+        <div class="modal-body">
+          <div class="form">
+            <div class="field">
+              <label for="customRoleName">Название должности</label>
+              <input id="customRoleName" placeholder="Например: Куратор смены" maxlength="40" autocomplete="off">
+            </div>
+            <p class="modal-error" id="roleModalError"></p>
+          </div>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn" id="roleCancel">Отмена</button>
+          <button type="submit" class="btn btn-primary">Сохранить</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="lightbox" id="lightbox" hidden>
+    <img id="lightboxImage" alt="Просмотр изображения">
+  </div>
+
+  <div class="toast-stack" id="toastStack" aria-live="polite" aria-atomic="false"></div>
+
+  <script src="js/app.js" defer></script>
+</body>
+</html>
