@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
@@ -359,7 +359,7 @@ position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .bg-layer video{
 object-fit:cover}
 .bg-layer .bg-shade{
-position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,9,12,.45),rgba(7,9,12,.64));pointer-events:none}
+position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,9,12,.32),rgba(7,9,12,.52));pointer-events:none}
 .settings-modal{
 width:min(760px,100%)}
 .settings-body{
@@ -437,6 +437,21 @@ width:44px;height:34px;padding:2px;border:1px solid var(--border);border-radius:
 padding:0}
 .settings-section .color-input::-webkit-color-swatch{
 border:0;border-radius:4px}
+.field-actions{
+display:flex;align-items:center;gap:8px}
+.add-inline.danger{
+color:var(--danger)}
+.add-inline.danger:hover{
+color:#ff9aa8;text-decoration:underline}
+.add-inline:disabled{
+opacity:.35;cursor:not-allowed;text-decoration:none}
+.role-delete-btn{
+display:inline-grid;width:20px;height:20px;margin-left:4px;padding:0;place-items:center;border:0;border-radius:4px;background:transparent;color:var(--fg-faint);cursor:pointer;vertical-align:middle;transition:color .15s var(--ease),background .15s var(--ease)}
+.role-delete-btn:hover{
+color:var(--danger);background:var(--danger-soft)}
+.role-delete-btn .icon{
+width:12px;height:12px}
+
 
 </style>
 </head>
@@ -468,7 +483,7 @@ border:0;border-radius:4px}
           <img class="brand-logo" alt="Rose" src="data:image/png;base64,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">
           <h1>Rose</h1>
         </div>
-        <p>Должность: <span class="role-wrap"><select class="role-inline" id="roleSelect" aria-label="Должность" title="Выберите должность"><option value="Старший модератор">Старший модератор</option></select><svg class="role-arrow" width="10" height="10" viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></svg></span> · сводки 14 / 30 числа</p>
+        <p>Должность: <span class="role-wrap"><select class="role-inline" id="roleSelect" aria-label="Должность" title="Выберите должность"><option value="Старший модератор">Старший модератор</option></select><svg class="role-arrow" width="10" height="10" viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></svg></span><button type="button" class="role-delete-btn" id="deleteRoleBtn" title="Удалить текущую должность" aria-label="Удалить текущую должность"><svg class="icon" width="12" height="12" aria-hidden="true"><use href="#i-trash"></use></svg></button> · сводки 14 / 30 числа</p>
       </div>
       <div class="header-actions">
         <button type="button" class="btn" id="settingsBtn">
@@ -544,10 +559,16 @@ border:0;border-radius:4px}
           <div class="field">
             <div class="field-label-row">
               <label for="category">Категория</label>
-              <button type="button" class="add-inline" id="addCategoryBtn">
-                <svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-plus"></use></svg>
-                <span>Добавить категорию</span>
-              </button>
+              <div class="field-actions">
+                <button type="button" class="add-inline" id="addCategoryBtn">
+                  <svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-plus"></use></svg>
+                  <span>Добавить</span>
+                </button>
+                <button type="button" class="add-inline danger" id="deleteCategoryBtn">
+                  <svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-trash"></use></svg>
+                  <span>Удалить</span>
+                </button>
+              </div>
             </div>
             <select id="category"></select>
             <p class="field-error" id="categoryError"></p>
@@ -556,10 +577,16 @@ border:0;border-radius:4px}
           <div class="field">
             <div class="field-label-row">
               <label for="outcome">Результат</label>
-              <button type="button" class="add-inline" id="addResultBtn">
-                <svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-plus"></use></svg>
-                <span>Добавить результат</span>
-              </button>
+              <div class="field-actions">
+                <button type="button" class="add-inline" id="addResultBtn">
+                  <svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-plus"></use></svg>
+                  <span>Добавить</span>
+                </button>
+                <button type="button" class="add-inline danger" id="deleteResultBtn">
+                  <svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-trash"></use></svg>
+                  <span>Удалить</span>
+                </button>
+              </div>
             </div>
             <select id="outcome"></select>
             <p class="field-error" id="outcomeError"></p>
@@ -761,7 +788,7 @@ border:0;border-radius:4px}
       <div class="modal-body settings-body">
         <section class="settings-section">
           <h3>Фон</h3>
-          <p class="settings-hint">Готовые фоны загружаются из интернета (Giphy и Wikimedia Commons). Можно выбрать пресет, вставить ссылку или загрузить свой файл.</p>
+          <p class="settings-hint">Пресеты: 4K-видео 60 FPS и фото 1920px из Wikimedia Commons. GIF можно загрузить файлом или вставить ссылкой.</p>
           <div class="bg-preset-grid" id="bgPresetGrid"></div>
           <div class="settings-row">
             <button type="button" class="btn" id="bgRemoveBtn">Убрать фон</button>
@@ -839,7 +866,7 @@ border:0;border-radius:4px}
   <div class="toast-stack" id="toastStack" aria-live="polite" aria-atomic="false"></div>
 
   <script>
-﻿(() => {
+(() => {
   'use strict';
 
   const STORAGE_KEY = 'rose_senior_moderator_report_v2';
@@ -959,6 +986,7 @@ border:0;border-radius:4px}
   const ROLE_PRESETS = ['Хелпер', 'Старший модератор', 'Менеджер'];
   const CUSTOM_ROLE_VALUE = '__custom_role__';
   const CUSTOM_ROLE_EDIT_VALUE = '__custom_role_edit__';
+  const DELETE_ROLE_VALUE = '__delete_role__';
   const LEGACY_ROLE_LABELS = {
     moderator: 'Модератор',
     senior_moderator: 'Старший модератор',
@@ -980,23 +1008,13 @@ border:0;border-radius:4px}
     { name: 'Красный', color: '#ef4444' }
   ];
   const BG_TYPE_LABELS = { image: 'фото', gif: 'GIF', video: 'видео' };
-  const GIPHY = {
-    nightSky: 'https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExeGNsbWU5dm10c3NmYTQ4aWk4anVrMWRsbWtocnF2dnV6Z2xzMW1tcCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/A8hGDygXMfOta',
-    starry: 'https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExaDI2bnRtaWR6YTdvMjg1ODlha2w4ODA5czJucHhncGJlaWc2YWNnZCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/CoZVBU7tE3vvk89hGN',
-    mountains: 'https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExZmVvaWpyNHVqZjltdGN1dTB5cWl1bDR0YWx3NDQ3OWxzampodzF1dCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/Lh1o7roURqakFBq9sF',
-    clouds: 'https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExZ2ZrN2k0eTgwNzVzOHF1cjVlc2ZzM3IzeHV3aHlpdXpyMnAxa2pjZiZlcD12MV9naWZzX3NlYXJjaCZjdD1n/DFaRqldsPwSqeJlMPQ',
-    space: 'https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExcWpmeWc2YTMwYzQ1dWNkZTVlMDB2bWtpenQ0MzYyMWF1NW5nZzc2bCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/SVCSsoKU5v6ZJLk07n',
-    aurora: 'https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExbzI2c2V4ejdxbjFwY2c2YW5ia3Q1cDk4Nmk5OXIwbWFjc2Z0ZWNtNSZlcD12MV9naWZzX3NlYXJjaCZjdD1n/JPxsQ7NGSs7kVv3uVY'
-  };
   const BACKGROUND_PRESETS = [
-    { id: 'night-sky', name: 'Ночное небо', type: 'video', src: `${GIPHY.nightSky}/giphy.mp4`, thumb: `${GIPHY.nightSky}/giphy_s.webp` },
-    { id: 'starry', name: 'Звёздное небо', type: 'gif', src: `${GIPHY.starry}/giphy.gif`, thumb: `${GIPHY.starry}/giphy_s.webp` },
-    { id: 'mountains', name: 'Горы', type: 'video', src: `${GIPHY.mountains}/giphy.mp4`, thumb: `${GIPHY.mountains}/giphy_s.webp` },
-    { id: 'clouds', name: 'Облака', type: 'video', src: `${GIPHY.clouds}/giphy.mp4`, thumb: `${GIPHY.clouds}/giphy_s.webp` },
-    { id: 'space', name: 'Космос', type: 'video', src: `${GIPHY.space}/giphy.mp4`, thumb: `${GIPHY.space}/giphy_s.webp` },
-    { id: 'aurora', name: 'Аврора', type: 'video', src: `${GIPHY.aurora}/giphy.mp4`, thumb: `${GIPHY.aurora}/giphy_s.webp` },
-    { id: 'aurora-photo', name: 'Аврора (фото)', type: 'image', src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Aurora_borealis_above_Storfjorden_and_the_Lyngen_Alps_in_moonlight%2C_2012_March.jpg/1920px-Aurora_borealis_above_Storfjorden_and_the_Lyngen_Alps_in_moonlight%2C_2012_March.jpg', thumb: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Aurora_borealis_above_Storfjorden_and_the_Lyngen_Alps_in_moonlight%2C_2012_March.jpg/1920px-Aurora_borealis_above_Storfjorden_and_the_Lyngen_Alps_in_moonlight%2C_2012_March.jpg' },
-    { id: 'night-trees', name: 'Звёзды над лесом', type: 'image', src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Night_Sky_Stars_Trees_02.jpg/1920px-Night_Sky_Stars_Trees_02.jpg', thumb: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Night_Sky_Stars_Trees_02.jpg/1920px-Night_Sky_Stars_Trees_02.jpg' }
+    { id: 'mountains', name: 'Горы · закат 4K 60 FPS', type: 'video', src: 'https://upload.wikimedia.org/wikipedia/commons/a/a3/Sunset_at_Naked_Creek_Overlook_Shenandoah_National_Park_VA_2024-10-11.60fps.uhd4k.webm', thumb: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Sunset_at_Naked_Creek_Overlook_Shenandoah_National_Park_VA_2024-10-11.60fps.uhd4k.webm/960px-Sunset_at_Naked_Creek_Overlook_Shenandoah_National_Park_VA_2024-10-11.60fps.uhd4k.webm.jpg' },
+    { id: 'space', name: 'Космос 4K · 60 FPS', type: 'video', src: 'https://upload.wikimedia.org/wikipedia/commons/2/2c/Swift_Spacecraft_Animations-_2025_%28SVS14786_-_SWIFT_S1_v2_4k_60fps_BG%29.webm', thumb: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Swift_Spacecraft_Animations-_2025_%28SVS14786_-_SWIFT_S1_v2_4k_60fps_BG%29.webm/960px-Swift_Spacecraft_Animations-_2025_%28SVS14786_-_SWIFT_S1_v2_4k_60fps_BG%29.webm.jpg' },
+    { id: 'starry-tekapo', name: 'Звёздное небо 1920px', type: 'image', src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Starry_sky_from_Tekapo.jpg/1920px-Starry_sky_from_Tekapo.jpg', thumb: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Starry_sky_from_Tekapo.jpg/1920px-Starry_sky_from_Tekapo.jpg' },
+    { id: 'night-trees', name: 'Ночной лес 1920px', type: 'image', src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Night_Sky_Stars_Trees_02.jpg/1920px-Night_Sky_Stars_Trees_02.jpg', thumb: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Night_Sky_Stars_Trees_02.jpg/1920px-Night_Sky_Stars_Trees_02.jpg' },
+    { id: 'aurora-photo', name: 'Аврора 1920px', type: 'image', src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Aurora_borealis_above_Storfjorden_and_the_Lyngen_Alps_in_moonlight%2C_2012_March.jpg/1920px-Aurora_borealis_above_Storfjorden_and_the_Lyngen_Alps_in_moonlight%2C_2012_March.jpg', thumb: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Aurora_borealis_above_Storfjorden_and_the_Lyngen_Alps_in_moonlight%2C_2012_March.jpg/1920px-Aurora_borealis_above_Storfjorden_and_the_Lyngen_Alps_in_moonlight%2C_2012_March.jpg' },
+    { id: 'clouds-photo', name: 'Облака 1920px', type: 'image', src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Cirrus_uncinus_clouds_in_the_morning_sky.jpg/1920px-Cirrus_uncinus_clouds_in_the_morning_sky.jpg', thumb: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Cirrus_uncinus_clouds_in_the_morning_sky.jpg/1920px-Cirrus_uncinus_clouds_in_the_morning_sky.jpg' }
   ];
   const DEFAULT_LOGO = document.querySelector('.brand-logo')?.getAttribute('src') || '';
   const DEFAULT_FAVICON = document.querySelector('link[rel="icon"]')?.getAttribute('href') || DEFAULT_LOGO;
@@ -1014,6 +1032,9 @@ border:0;border-radius:4px}
     statApps: document.getElementById('statApps'),
     catPills: document.getElementById('catPills'),
     roleSelect: document.getElementById('roleSelect'),
+    deleteRoleBtn: document.getElementById('deleteRoleBtn'),
+    deleteCategoryBtn: document.getElementById('deleteCategoryBtn'),
+    deleteResultBtn: document.getElementById('deleteResultBtn'),
     settingsBtn: document.getElementById('settingsBtn'),
     bgLayer: document.getElementById('bgLayer'),
     bgImage: document.getElementById('bgImage'),
@@ -1105,6 +1126,9 @@ border:0;border-radius:4px}
     mention: DEFAULT_MENTION,
     role: DEFAULT_ROLE,
     customRole: '',
+    deletedCategories: [],
+    deletedOutcomes: {},
+    deletedRoles: [],
     accent: DEFAULT_ACCENT,
     background: null,
     logo: '',
@@ -1308,15 +1332,52 @@ border:0;border-radius:4px}
     return src;
   }
 
-  function composeCategories(customCategories = state.customCategories, extraOutcomes = state.extraOutcomes) {
-    const builtIn = BASE_CATEGORIES.map((category) => ({
-      ...category,
-      custom: false,
-      outcomes: [
-        ...category.outcomes.map((outcome) => ({ ...outcome, custom: false })),
-        ...((extraOutcomes[category.key] || []).map((outcome) => ({ ...outcome, custom: true })))
-      ]
-    }));
+  function sanitizeDeletedCategories(raw) {
+    if (!Array.isArray(raw)) {
+      return [];
+    }
+    return [...new Set(raw.filter((key) => typeof key === 'string' && BASE_CATEGORY_MAP.has(key)))];
+  }
+
+  function sanitizeDeletedOutcomes(raw) {
+    if (!raw || typeof raw !== 'object') {
+      return {};
+    }
+    const result = {};
+    BASE_CATEGORIES.forEach((category) => {
+      if (!Array.isArray(raw[category.key])) {
+        return;
+      }
+      const validKeys = new Set(category.outcomes.map((outcome) => outcome.key));
+      const cleaned = [...new Set(raw[category.key].filter((key) => validKeys.has(key)))];
+      if (cleaned.length > 0) {
+        result[category.key] = cleaned;
+      }
+    });
+    return result;
+  }
+
+  function sanitizeDeletedRoles(raw) {
+    if (!Array.isArray(raw)) {
+      return [];
+    }
+    return [...new Set(raw.filter((role) => ROLE_PRESETS.includes(role)))];
+  }
+
+  function composeCategories(customCategories = state.customCategories, extraOutcomes = state.extraOutcomes, deletedCategories = state.deletedCategories, deletedOutcomes = state.deletedOutcomes) {
+    const builtIn = BASE_CATEGORIES
+      .filter((category) => !deletedCategories.includes(category.key))
+      .map((category) => {
+        const hidden = deletedOutcomes[category.key] || [];
+        return {
+          ...category,
+          custom: false,
+          outcomes: [
+            ...category.outcomes.filter((outcome) => !hidden.includes(outcome.key)).map((outcome) => ({ ...outcome, custom: false })),
+            ...((extraOutcomes[category.key] || []).map((outcome) => ({ ...outcome, custom: true })))
+          ]
+        };
+      });
     const custom = customCategories.map((category) => ({
       ...category,
       custom: true,
@@ -1406,7 +1467,7 @@ border:0;border-radius:4px}
     return result;
   }
 
-  function sanitizeEntries(rawEntries, categories) {
+  function sanitizeEntries(rawEntries, categories, deletedOutcomes = {}) {
     if (!Array.isArray(rawEntries)) {
       return [];
     }
@@ -1419,6 +1480,9 @@ border:0;border-radius:4px}
       }
       const category = map.get(raw.category);
       if (!category) {
+        return;
+      }
+      if ((deletedOutcomes[category.key] || []).includes(raw.outcome)) {
         return;
       }
       const legacyOutcome = LEGACY_OUTCOMES[raw.outcome];
@@ -1460,6 +1524,9 @@ border:0;border-radius:4px}
       mention: DEFAULT_MENTION,
       role: DEFAULT_ROLE,
       customRole: '',
+      deletedCategories: [],
+      deletedOutcomes: {},
+      deletedRoles: [],
       accent: DEFAULT_ACCENT,
       background: null,
       logo: '',
@@ -1497,8 +1564,11 @@ border:0;border-radius:4px}
     }
     const customCategories = sanitizeCustomCategories(parsed.customCategories);
     const extraOutcomes = sanitizeExtraOutcomes(parsed.extraOutcomes);
-    const categories = composeCategories(customCategories, extraOutcomes);
-    const entries = sanitizeEntries(parsed.entries, categories);
+    const deletedCategories = sanitizeDeletedCategories(parsed.deletedCategories);
+    const deletedOutcomes = sanitizeDeletedOutcomes(parsed.deletedOutcomes);
+    let deletedRoles = sanitizeDeletedRoles(parsed.deletedRoles);
+    const categories = composeCategories(customCategories, extraOutcomes, deletedCategories, deletedOutcomes);
+    const entries = sanitizeEntries(parsed.entries, categories, deletedOutcomes);
     let mention = parsed.mention;
     if (typeof mention !== 'string') {
       mention = parsed.settings && parsed.settings.mention;
@@ -1514,16 +1584,33 @@ border:0;border-radius:4px}
       role = DEFAULT_ROLE;
     }
     let customRole = typeof parsed.customRole === 'string' ? parsed.customRole.trim().slice(0, 40) : '';
+    if (ROLE_PRESETS.includes(customRole)) {
+      customRole = '';
+    }
     if (!ROLE_PRESETS.includes(role)) {
       customRole = role;
     }
-    if (ROLE_PRESETS.includes(customRole)) {
-      customRole = '';
+    let availablePresets = ROLE_PRESETS.filter((item) => !deletedRoles.includes(item));
+    if (availablePresets.length === 0 && !customRole) {
+      deletedRoles = deletedRoles.filter((item) => item !== DEFAULT_ROLE);
+      availablePresets = ROLE_PRESETS.filter((item) => !deletedRoles.includes(item));
+    }
+    if (ROLE_PRESETS.includes(role) && deletedRoles.includes(role)) {
+      role = customRole || availablePresets[0] || DEFAULT_ROLE;
+    }
+    if (!ROLE_PRESETS.includes(role) && !customRole) {
+      role = availablePresets[0] || DEFAULT_ROLE;
+    }
+    if (ROLE_PRESETS.includes(role) && deletedRoles.includes(role)) {
+      deletedRoles = deletedRoles.filter((item) => item !== role);
     }
     return {
       mention: mention.slice(0, 64),
       role,
       customRole,
+      deletedCategories,
+      deletedOutcomes,
+      deletedRoles,
       accent: sanitizeAccent(parsed.accent),
       background: sanitizeBackground(parsed.background),
       logo: sanitizeLogo(parsed.logo),
@@ -1542,6 +1629,9 @@ border:0;border-radius:4px}
       mention: state.mention,
       role: state.role,
       customRole: state.customRole,
+      deletedCategories: state.deletedCategories,
+      deletedOutcomes: state.deletedOutcomes,
+      deletedRoles: state.deletedRoles,
       accent: state.accent,
       background: state.background,
       logo: state.logo,
@@ -1612,19 +1702,43 @@ border:0;border-radius:4px}
     return String(value || '').trim().slice(0, 40) || DEFAULT_ROLE;
   }
 
+  function availableRoleLabels() {
+    return [
+      ...ROLE_PRESETS.filter((role) => !state.deletedRoles.includes(role)),
+      ...(state.customRole ? [state.customRole] : [])
+    ];
+  }
+
   function renderRole() {
     state.role = normalizeRole(state.role);
+    let availablePresets = ROLE_PRESETS.filter((role) => !state.deletedRoles.includes(role));
+    if (!availablePresets.length && !state.customRole) {
+      state.deletedRoles = state.deletedRoles.filter((role) => role !== DEFAULT_ROLE);
+      availablePresets = ROLE_PRESETS.filter((role) => !state.deletedRoles.includes(role));
+    }
     if (!ROLE_PRESETS.includes(state.role)) {
       state.customRole = state.customRole || state.role;
     }
     if (ROLE_PRESETS.includes(state.customRole)) {
       state.customRole = '';
     }
-    const options = ROLE_PRESETS.map((role) => `<option value="${escapeAttr(role)}">${escapeHtml(role)}</option>`);
+    if (ROLE_PRESETS.includes(state.role) && state.deletedRoles.includes(state.role)) {
+      state.role = state.customRole || availablePresets[0] || DEFAULT_ROLE;
+    }
+    if (!ROLE_PRESETS.includes(state.role) && !state.customRole) {
+      state.role = availablePresets[0] || DEFAULT_ROLE;
+    }
+    if (!availablePresets.length && !state.customRole) {
+      state.deletedRoles = state.deletedRoles.filter((role) => role !== DEFAULT_ROLE);
+      availablePresets = [DEFAULT_ROLE];
+      state.role = DEFAULT_ROLE;
+    }
+    const options = availablePresets.map((role) => `<option value="${escapeAttr(role)}">${escapeHtml(role)}</option>`);
     if (state.customRole) {
       options.push(`<option value="${CUSTOM_ROLE_VALUE}">${escapeHtml(state.customRole)}</option>`);
     }
     options.push(`<option value="${CUSTOM_ROLE_EDIT_VALUE}">Своя должность…</option>`);
+    options.push(`<option value="${DELETE_ROLE_VALUE}">Удалить должность…</option>`);
     els.roleSelect.innerHTML = options.join('');
     els.roleSelect.value = ROLE_PRESETS.includes(state.role) ? state.role : CUSTOM_ROLE_VALUE;
     document.title = `Rose · Отчёт — ${state.role}`;
@@ -1714,6 +1828,7 @@ border:0;border-radius:4px}
       els.bgVideo.hidden = true;
       els.bgVideo.pause();
       els.bgVideo.removeAttribute('src');
+      els.bgVideo.removeAttribute('poster');
       els.bgVideo.load();
       els.bgImage.removeAttribute('src');
       return;
@@ -1723,6 +1838,8 @@ border:0;border-radius:4px}
       els.bgImage.hidden = true;
       els.bgImage.removeAttribute('src');
       els.bgVideo.hidden = false;
+      const preset = BACKGROUND_PRESETS.find((item) => item.src === background.src);
+      els.bgVideo.poster = preset ? preset.thumb : '';
       els.bgVideo.src = background.src;
       els.bgVideo.load();
       const playResult = els.bgVideo.play();
@@ -1734,6 +1851,7 @@ border:0;border-radius:4px}
     els.bgVideo.pause();
     els.bgVideo.hidden = true;
     els.bgVideo.removeAttribute('src');
+    els.bgVideo.removeAttribute('poster');
     els.bgVideo.load();
     els.bgImage.hidden = false;
     els.bgImage.src = background.src;
@@ -1905,6 +2023,9 @@ border:0;border-radius:4px}
     state.entries = [];
     state.customCategories = [];
     state.extraOutcomes = {};
+    state.deletedCategories = [];
+    state.deletedOutcomes = {};
+    state.deletedRoles = [];
     state.mention = DEFAULT_MENTION;
     state.role = DEFAULT_ROLE;
     state.customRole = '';
@@ -2028,34 +2149,58 @@ border:0;border-radius:4px}
     renderFeed();
   }
 
+  function updateDeleteButtons() {
+    const category = categoryMapOf().get(state.formCategory);
+    const hasCategory = Boolean(category);
+    const hasOutcome = Boolean(category && category.outcomes.some((outcome) => outcome.key === state.formOutcome));
+    els.deleteCategoryBtn.disabled = !hasCategory;
+    els.deleteResultBtn.disabled = !hasOutcome;
+    els.addResultBtn.disabled = !hasCategory;
+  }
+
   function populateCategorySelect(selectedKey) {
     const categories = composeCategories();
+    if (categories.length === 0) {
+      els.category.innerHTML = '<option value="" disabled selected>Сначала добавьте категорию</option>' + `<option value="${ADD_CATEGORY_VALUE}">+ Добавить категорию…</option>`;
+      state.formCategory = '';
+      els.category.value = '';
+      populateOutcomeSelect('');
+      updateDeleteButtons();
+      return;
+    }
     els.category.innerHTML = categories
       .map((category) => `<option value="${escapeAttr(category.key)}">${escapeHtml(category.label)}</option>`)
       .join('') + `<option value="${ADD_CATEGORY_VALUE}">+ Добавить категорию…</option>`;
     const current = categories.find((category) => category.key === selectedKey) || categories[0];
-    if (!current) {
-      return;
-    }
     els.category.value = current.key;
     state.formCategory = current.key;
     populateOutcomeSelect(current.key);
+    updateDeleteButtons();
   }
 
   function populateOutcomeSelect(categoryKey, selectedOutcome) {
-    const category = categoryMapOf().get(categoryKey) || composeCategories()[0];
+    const category = categoryMapOf().get(categoryKey);
     if (!category) {
+      els.outcome.innerHTML = '<option value="" disabled selected>Сначала выберите категорию</option>';
+      state.formOutcome = '';
+      els.outcome.value = '';
+      updateDeleteButtons();
+      return;
+    }
+    if (category.outcomes.length === 0) {
+      els.outcome.innerHTML = '<option value="" disabled selected>Нет результатов — добавьте</option>' + `<option value="${ADD_RESULT_VALUE}">+ Добавить результат…</option>`;
+      state.formOutcome = '';
+      els.outcome.value = '';
+      updateDeleteButtons();
       return;
     }
     els.outcome.innerHTML = category.outcomes
       .map((outcome) => `<option value="${escapeAttr(outcome.key)}">${escapeHtml(outcome.label)}</option>`)
       .join('') + `<option value="${ADD_RESULT_VALUE}">+ Добавить результат…</option>`;
     const current = category.outcomes.find((outcome) => outcome.key === selectedOutcome) || category.outcomes[0];
-    if (!current) {
-      return;
-    }
     els.outcome.value = current.key;
     state.formOutcome = current.key;
+    updateDeleteButtons();
   }
 
   function updateFormMode() {
@@ -2193,6 +2338,95 @@ border:0;border-radius:4px}
     showToast('Запись удалена.', 'success');
   }
 
+  function deleteCurrentCategory() {
+    const category = categoryMapOf().get(state.formCategory);
+    if (!category) {
+      return;
+    }
+    const count = state.entries.filter((entry) => entry.category === category.key).length;
+    const recordsText = count > 0
+      ? ` Вместе с категорией будет удалено ${count} ${plural(count, 'запись', 'записи', 'записей')}.`
+      : '';
+    openConfirmDialog(
+      'Удалить категорию?',
+      `Категория «${category.label}» будет удалена из списка.${recordsText}`,
+      'Удалить',
+      () => {
+        if (category.custom) {
+          state.customCategories = state.customCategories.filter((item) => item.key !== category.key);
+        } else if (!state.deletedCategories.includes(category.key)) {
+          state.deletedCategories.push(category.key);
+        }
+        delete state.extraOutcomes[category.key];
+        delete state.deletedOutcomes[category.key];
+        const editingWasDeleted = state.editingId
+          && state.entries.some((entry) => entry.id === state.editingId && entry.category === category.key);
+        state.entries = state.entries.filter((entry) => entry.category !== category.key);
+        if (editingWasDeleted) {
+          resetForm({ keepSelection: false });
+        } else {
+          populateCategorySelect(composeCategories()[0]?.key || '');
+        }
+        persistState();
+        renderAll();
+        showToast('Категория удалена.', 'success');
+      }
+    );
+  }
+
+  function deleteCurrentOutcome() {
+    const category = categoryMapOf().get(state.formCategory);
+    if (!category) {
+      return;
+    }
+    const outcome = category.outcomes.find((item) => item.key === state.formOutcome);
+    if (!outcome) {
+      return;
+    }
+    const count = state.entries.filter((entry) => entry.category === category.key && entry.outcome === outcome.key).length;
+    const recordsText = count > 0
+      ? ` Вместе с результатом будет удалено ${count} ${plural(count, 'запись', 'записи', 'записей')}.`
+      : '';
+    openConfirmDialog(
+      'Удалить результат?',
+      `Результат «${outcome.label}» будет удалён из категории «${category.label}».${recordsText}`,
+      'Удалить',
+      () => {
+        if (category.custom) {
+          const custom = state.customCategories.find((item) => item.key === category.key);
+          if (custom) {
+            custom.outcomes = custom.outcomes.filter((item) => item.key !== outcome.key);
+          }
+        } else if (outcome.custom) {
+          const remaining = (state.extraOutcomes[category.key] || []).filter((item) => item.key !== outcome.key);
+          if (remaining.length > 0) {
+            state.extraOutcomes[category.key] = remaining;
+          } else {
+            delete state.extraOutcomes[category.key];
+          }
+        } else {
+          if (!state.deletedOutcomes[category.key]) {
+            state.deletedOutcomes[category.key] = [];
+          }
+          if (!state.deletedOutcomes[category.key].includes(outcome.key)) {
+            state.deletedOutcomes[category.key].push(outcome.key);
+          }
+        }
+        const editingWasDeleted = state.editingId
+          && state.entries.some((entry) => entry.id === state.editingId && entry.category === category.key && entry.outcome === outcome.key);
+        state.entries = state.entries.filter((entry) => !(entry.category === category.key && entry.outcome === outcome.key));
+        if (editingWasDeleted) {
+          resetForm({ keepSelection: false });
+        } else {
+          populateCategorySelect(category.key);
+        }
+        persistState();
+        renderAll();
+        showToast('Результат удалён.', 'success');
+      }
+    );
+  }
+
   function setMention(value) {
     state.mention = String(value || '').slice(0, 64);
     window.clearTimeout(mentionSaveTimer);
@@ -2206,6 +2440,11 @@ border:0;border-radius:4px}
       openRoleModal();
       return;
     }
+    if (value === DELETE_ROLE_VALUE) {
+      renderRole();
+      openRoleDeleteConfirm();
+      return;
+    }
     if (value === CUSTOM_ROLE_VALUE) {
       state.role = state.customRole || DEFAULT_ROLE;
     } else {
@@ -2213,6 +2452,41 @@ border:0;border-radius:4px}
     }
     persistState(true);
     renderRole();
+  }
+
+  function openRoleDeleteConfirm() {
+    const current = state.role;
+    const available = availableRoleLabels();
+    if (available.length <= 1) {
+      showToast('Должна остаться хотя бы одна должность.', 'info');
+      renderRole();
+      return;
+    }
+    openConfirmDialog(
+      'Удалить должность?',
+      `Должность «${current}» будет удалена из списка. Записи не изменятся.`,
+      'Удалить',
+      () => {
+        if (ROLE_PRESETS.includes(current)) {
+          if (!state.deletedRoles.includes(current)) {
+            state.deletedRoles.push(current);
+          }
+        } else {
+          state.customRole = '';
+        }
+        const remainingPresets = ROLE_PRESETS.filter((role) => !state.deletedRoles.includes(role));
+        state.role = remainingPresets[0] || state.customRole || DEFAULT_ROLE;
+        if (!ROLE_PRESETS.includes(state.role) && !state.customRole) {
+          state.role = DEFAULT_ROLE;
+        }
+        if (ROLE_PRESETS.includes(state.role) && state.deletedRoles.includes(state.role)) {
+          state.deletedRoles = state.deletedRoles.filter((role) => role !== state.role);
+        }
+        persistState();
+        renderRole();
+        showToast('Должность удалена.', 'success');
+      }
+    );
   }
 
   function openRoleModal() {
@@ -2236,6 +2510,7 @@ border:0;border-radius:4px}
       return;
     }
     if (ROLE_PRESETS.includes(value)) {
+      state.deletedRoles = state.deletedRoles.filter((role) => role !== value);
       state.role = value;
       state.customRole = '';
     } else {
@@ -2708,6 +2983,7 @@ border:0;border-radius:4px}
     }
     state.formOutcome = value;
     clearFormErrors();
+    updateDeleteButtons();
   }
 
   function handleFeedClick(event) {
@@ -2755,6 +3031,9 @@ border:0;border-radius:4px}
     els.outcome.addEventListener('change', handleOutcomeChange);
     els.addCategoryBtn.addEventListener('click', openCategoryModal);
     els.addResultBtn.addEventListener('click', openResultModal);
+    els.deleteRoleBtn.addEventListener('click', openRoleDeleteConfirm);
+    els.deleteCategoryBtn.addEventListener('click', deleteCurrentCategory);
+    els.deleteResultBtn.addEventListener('click', deleteCurrentOutcome);
     els.roleSelect.addEventListener('change', handleRoleChange);
     els.roleClose.addEventListener('click', () => {
       closeOverlay(els.roleOverlay);
@@ -2905,6 +3184,9 @@ border:0;border-radius:4px}
     state.mention = loaded.mention;
     state.role = loaded.role;
     state.customRole = loaded.customRole;
+    state.deletedCategories = loaded.deletedCategories;
+    state.deletedOutcomes = loaded.deletedOutcomes;
+    state.deletedRoles = loaded.deletedRoles;
     state.accent = loaded.accent;
     state.background = loaded.background;
     state.logo = loaded.logo;
