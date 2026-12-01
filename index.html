@@ -634,6 +634,82 @@ background:color-mix(in srgb, var(--bg-elevated) calc(var(--panel-alpha) * 100%)
 #settingsBtn,.side-actions,.modal,.toast{
 background-color:var(--bg-elevated)}
 
+/* ===== Mobile app shell ===== */
+.mobile-header,.mobile-tabs{display:none}
+@media (max-width:767px){
+.app{padding:8px 12px calc(92px + env(safe-area-inset-bottom));max-width:none}
+.mobile-header{display:block;position:sticky;top:0;z-index:40;margin:0 -2px 10px;padding:8px 2px 9px;background:rgba(8,11,16,.88);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}
+.mh-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.mh-brand{display:flex;align-items:center;gap:8px;min-width:0}
+.mh-logo{width:30px;height:30px;flex:0 0 auto;object-fit:contain;border:1px solid var(--border);border-radius:7px;background:#000}
+.mh-brand-text{display:flex;flex-direction:column;min-width:0}
+.mh-brand-text strong{font-size:15px;line-height:1.1;letter-spacing:-.01em}
+.mh-brand-text span{font-size:10px;line-height:1.3;color:var(--fg-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:190px}
+.mh-settings{width:36px;height:36px;flex:0 0 auto;background:var(--bg-elevated)}
+.mh-period{display:grid;grid-template-columns:30px minmax(0,1fr) 30px;align-items:center;gap:6px;margin-top:7px}
+.mh-arrow{display:grid;place-items:center;width:30px;height:30px;padding:0;border:1px solid var(--border);border-radius:7px;background:var(--bg-elevated);color:var(--fg-secondary);font-size:17px;line-height:1;cursor:pointer}
+.mh-arrow:disabled{opacity:.35;cursor:not-allowed}
+.mh-period-center{display:flex;flex-direction:column;align-items:center;gap:1px;min-width:0}
+.mh-range{max-width:100%;font-family:var(--mono);font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mh-day{font-size:9px;color:var(--accent);letter-spacing:.04em;text-transform:uppercase}
+.report-grid{grid-template-columns:1fr;grid-template-areas:"main";gap:0}
+.side-col,.center-col,.form-col{display:none;grid-area:main;position:static;max-height:none;overflow:visible}
+.report-grid[data-mobile-tab="stats"] .side-col{display:flex}
+.report-grid[data-mobile-tab="journal"] .center-col{display:block}
+.report-grid[data-mobile-tab="form"] .form-col{display:block}
+.side-col .profile-card{display:block;padding:10px 12px}
+.side-col .profile-card .brand-mark{display:none}
+.side-col .profile-card .brand{gap:0}
+.side-col .profile-card .brand p{font-size:11.5px;line-height:1.5}
+.side-col .period-card .period-nav,.side-col .period-card .period-sub{display:none}
+.side-col .period-card .side-total{margin-top:0;padding-top:0;border-top:0}
+.center-col .panel,.form-col .panel{border-radius:10px}
+.feed-head{gap:8px}
+.feed-tools{width:100%;margin-left:0}
+.feed-tools .tabs{flex:1}
+.feed-tools .tab{flex:1}
+.chip,.chip-grid.outcomes .chip{min-height:40px;padding:0 13px;font-size:12.5px}
+.btn{height:40px}
+.btn-sm{height:34px}
+.btn-icon{width:40px;height:40px}
+.mh-settings.btn-icon{width:36px;height:36px}
+.add-inline{min-height:30px;padding:4px 2px}
+.field input,.field select{height:42px}
+.field textarea{height:auto}
+.mobile-tabs{display:grid;position:fixed;left:0;right:0;bottom:0;z-index:45;grid-template-columns:repeat(3,1fr);gap:4px;padding:6px 8px calc(6px + env(safe-area-inset-bottom));background:rgba(8,11,16,.94);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-top:1px solid var(--border)}
+.mtab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:50px;padding:4px 2px;border:0;border-radius:9px;background:transparent;color:var(--fg-muted);font-size:10px;font-weight:500;cursor:pointer;transition:color .15s var(--ease),background .15s var(--ease)}
+.mtab .icon{width:19px;height:19px}
+.mtab.active{color:var(--accent);background:var(--accent-soft)}
+.mtab-primary{color:var(--accent)}
+.mtab-primary.active{color:var(--accent)}
+.toast-stack{right:10px;left:10px;bottom:calc(78px + env(safe-area-inset-bottom));align-items:stretch}
+.overlay{padding:8px;align-items:flex-start;padding-top:max(8px, env(safe-area-inset-top))}
+.modal,.settings-modal,.archive-modal,.import-modal{width:100%;max-height:calc(100dvh - 16px);border-radius:10px}
+.modal-head{padding:11px 12px}
+.modal-body{padding:12px}
+.modal-foot{padding:10px 12px;gap:6px}
+.settings-hint{font-size:10.5px}
+.bg-preset-grid,.theme-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.manual-grid{grid-template-columns:1fr}
+.archive-item{grid-template-columns:1fr;gap:8px}
+.archive-item-actions{justify-content:flex-start}
+.archive-detail-head{align-items:flex-start}
+.inline-control{flex-direction:column;align-items:stretch}
+.inline-control .btn{width:100%}
+}
+@media (max-width:360px){
+.app{padding-left:8px;padding-right:8px}
+.mh-logo{width:26px;height:26px}
+.mh-brand-text strong{font-size:14px}
+.mh-brand-text span{font-size:9.5px;max-width:140px}
+.mh-settings{width:34px;height:34px}
+.mh-range{font-size:11px}
+.theme-grid,.bg-preset-grid{grid-template-columns:1fr}
+.modal-head h2{font-size:15px}
+.mtab{font-size:9.5px}
+.btn{padding:0 10px;font-size:12px}
+}
+
 </style>
 </head>
 <body>
@@ -658,7 +734,29 @@ background-color:var(--bg-elevated)}
   </svg>
 
   <div class="app">
-    <div class="report-grid">
+    <header class="mobile-header" id="mobileHeader">
+      <div class="mh-top">
+        <div class="mh-brand">
+          <img class="mh-logo" id="mobileLogo" alt="Rose">
+          <div class="mh-brand-text">
+            <strong>Rose</strong>
+            <span id="mobileRole">Старший модератор</span>
+          </div>
+        </div>
+        <button type="button" class="btn btn-icon mh-settings" id="mobileSettingsBtn" aria-label="Оформление" title="Оформление">
+          <svg class="icon" width="18" height="18" aria-hidden="true"><use href="#i-image"></use></svg>
+        </button>
+      </div>
+      <div class="mh-period">
+        <button type="button" class="mh-arrow" id="mPeriodPrev" aria-label="Прошлый период">‹</button>
+        <div class="mh-period-center">
+          <span class="mh-range" id="mPeriodRange">—</span>
+          <span class="mh-day" id="mPeriodDay">—</span>
+        </div>
+        <button type="button" class="mh-arrow" id="mPeriodNext" aria-label="Следующий период">›</button>
+      </div>
+    </header>
+    <div class="report-grid" data-mobile-tab="journal">
       <aside class="side-col">
         <section class="side-card profile-card">
           <div class="brand">
@@ -835,6 +933,21 @@ background-color:var(--bg-elevated)}
         </div>
       </section>
     </div>
+
+    <nav class="mobile-tabs" id="mobileTabs" aria-label="Разделы">
+      <button type="button" class="mtab" data-mobile-tab="stats" aria-selected="false">
+        <svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-info"></use></svg>
+        <span>Статистика</span>
+      </button>
+      <button type="button" class="mtab active" data-mobile-tab="journal" aria-selected="true">
+        <svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-calendar"></use></svg>
+        <span>Журнал</span>
+      </button>
+      <button type="button" class="mtab mtab-primary" data-mobile-tab="form" aria-selected="false">
+        <svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-plus"></use></svg>
+        <span>+ Запись</span>
+      </button>
+    </nav>
   </div>
 
   <div class="overlay" id="summaryOverlay" hidden>
@@ -995,7 +1108,7 @@ background-color:var(--bg-elevated)}
 
         <section class="settings-section">
           <h3>Фон</h3>
-          <p class="settings-hint">Пресеты: 4K-видео 60 FPS и фото 1920px из Wikimedia Commons. GIF можно загрузить файлом или вставить ссылкой.</p>
+          <p class="settings-hint">Пресеты: 4K / Full HD видео 60 FPS и фото 1920px из Wikimedia Commons. Новые видео-фоны (северное сияние, океан, осень, туманность, неон, дождь) проверены на прямой CORS-доступ. GIF можно загрузить файлом или вставить ссылкой.</p>
           <div class="bg-preset-grid" id="bgPresetGrid"></div>
           <div class="settings-row">
             <button type="button" class="btn" id="bgRemoveBtn">Убрать фон</button>
@@ -1327,6 +1440,12 @@ background-color:var(--bg-elevated)}
   const BACKGROUND_PRESETS = [
     { id: 'mountains', name: 'Горы · закат 4K 60 FPS', type: 'video', palette: '#ffb36b', src: 'https://upload.wikimedia.org/wikipedia/commons/a/a3/Sunset_at_Naked_Creek_Overlook_Shenandoah_National_Park_VA_2024-10-11.60fps.uhd4k.webm', thumb: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Sunset_at_Naked_Creek_Overlook_Shenandoah_National_Park_VA_2024-10-11.60fps.uhd4k.webm/960px-Sunset_at_Naked_Creek_Overlook_Shenandoah_National_Park_VA_2024-10-11.60fps.uhd4k.webm.jpg' },
     { id: 'space', name: 'Космос 4K · 60 FPS', type: 'video', palette: '#8c7bff', src: 'https://upload.wikimedia.org/wikipedia/commons/2/2c/Swift_Spacecraft_Animations-_2025_%28SVS14786_-_SWIFT_S1_v2_4k_60fps_BG%29.webm', thumb: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Swift_Spacecraft_Animations-_2025_%28SVS14786_-_SWIFT_S1_v2_4k_60fps_BG%29.webm/960px-Swift_Spacecraft_Animations-_2025_%28SVS14786_-_SWIFT_S1_v2_4k_60fps_BG%29.webm.jpg' },
+    { id: 'aurora-video', name: 'Северное сияние · 4K', type: 'video', palette: '#2dd4bf', src: 'https://upload.wikimedia.org/wikipedia/commons/transcoded/5/59/Northern_Lights_in_Motion-_Timelapse_of_a_Severe_G4_Storm_in_4K.webm/Northern_Lights_in_Motion-_Timelapse_of_a_Severe_G4_Storm_in_4K.webm.1080p.vp9.webm', thumb: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Northern_Lights_in_Motion-_Timelapse_of_a_Severe_G4_Storm_in_4K.webm/960px-Northern_Lights_in_Motion-_Timelapse_of_a_Severe_G4_Storm_in_4K.webm.jpg' },
+    { id: 'ocean-night', name: 'Лунный океан · 4K', type: 'video', palette: '#22d3ee', src: 'https://upload.wikimedia.org/wikipedia/commons/transcoded/e/ec/20240812_Midnight_Oceanscape_on_the_cruise_window_outside_by_Junyu-K.webm/20240812_Midnight_Oceanscape_on_the_cruise_window_outside_by_Junyu-K.webm.1080p.vp9.webm', thumb: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/20240812_Midnight_Oceanscape_on_the_cruise_window_outside_by_Junyu-K.webm/960px-20240812_Midnight_Oceanscape_on_the_cruise_window_outside_by_Junyu-K.webm.jpg' },
+    { id: 'autumn-drone', name: 'Золотая осень · 4K', type: 'video', palette: '#f59e0b', src: 'https://upload.wikimedia.org/wikipedia/commons/transcoded/b/bf/4K_Drone_Flight_over_Ephraim_Harbor_to_see_the_Fall_Colors_-_Door_County%2C_WI_Oct_2024.webm/4K_Drone_Flight_over_Ephraim_Harbor_to_see_the_Fall_Colors_-_Door_County%2C_WI_Oct_2024.webm.1080p.vp9.webm', thumb: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/4K_Drone_Flight_over_Ephraim_Harbor_to_see_the_Fall_Colors_-_Door_County%2C_WI_Oct_2024.webm/960px-4K_Drone_Flight_over_Ephraim_Harbor_to_see_the_Fall_Colors_-_Door_County%2C_WI_Oct_2024.webm.jpg' },
+    { id: 'nebula-flight', name: 'Малиновая туманность · HD', type: 'video', palette: '#f43f5e', src: 'https://upload.wikimedia.org/wikipedia/commons/e/e2/Journey_into_the_Orion_Nebula_%28Dome_Version%29_%28SVS14657%29.webm', thumb: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Journey_into_the_Orion_Nebula_%28Dome_Version%29_%28SVS14657%29.webm/960px-Journey_into_the_Orion_Nebula_%28Dome_Version%29_%28SVS14657%29.webm.jpg' },
+    { id: 'neon-tunnel', name: 'Неоновый туннель · HD', type: 'video', palette: '#a855f7', src: 'https://upload.wikimedia.org/wikipedia/commons/transcoded/6/65/Fahrt_durch_den_Tomitztunnel_1.webm/Fahrt_durch_den_Tomitztunnel_1.webm.1080p.vp9.webm', thumb: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Fahrt_durch_den_Tomitztunnel_1.webm/960px-Fahrt_durch_den_Tomitztunnel_1.webm.jpg' },
+    { id: 'mountain-rain', name: 'Дождь в горах · HD', type: 'video', palette: '#10b981', src: 'https://upload.wikimedia.org/wikipedia/commons/transcoded/8/86/Mountain_Moment-_Mowich_Rainstorm.webm/Mountain_Moment-_Mowich_Rainstorm.webm.1080p.vp9.webm', thumb: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Mountain_Moment-_Mowich_Rainstorm.webm/960px-Mountain_Moment-_Mowich_Rainstorm.webm.jpg' },
     { id: 'starry-tekapo', name: 'Звёздное небо 1920px', type: 'image', palette: '#7d9cff', src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Starry_sky_from_Tekapo.jpg/1920px-Starry_sky_from_Tekapo.jpg', thumb: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Starry_sky_from_Tekapo.jpg/1920px-Starry_sky_from_Tekapo.jpg' },
     { id: 'night-trees', name: 'Ночной лес 1920px', type: 'image', palette: '#5f8cff', src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Night_Sky_Stars_Trees_02.jpg/1920px-Night_Sky_Stars_Trees_02.jpg', thumb: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Night_Sky_Stars_Trees_02.jpg/1920px-Night_Sky_Stars_Trees_02.jpg' },
     { id: 'aurora-photo', name: 'Аврора 1920px', type: 'image', palette: '#56f0b0', src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Aurora_borealis_above_Storfjorden_and_the_Lyngen_Alps_in_moonlight%2C_2012_March.jpg/1920px-Aurora_borealis_above_Storfjorden_and_the_Lyngen_Alps_in_moonlight%2C_2012_March.jpg', thumb: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Aurora_borealis_above_Storfjorden_and_the_Lyngen_Alps_in_moonlight%2C_2012_March.jpg/1920px-Aurora_borealis_above_Storfjorden_and_the_Lyngen_Alps_in_moonlight%2C_2012_March.jpg' },
@@ -1338,7 +1457,13 @@ background-color:var(--bg-elevated)}
   const THEME_PRESETS = [
     { id: 'sunset', name: 'Закат', bgId: 'mountains', accent: '#ffb36b' },
     { id: 'cosmos', name: 'Космос', bgId: 'space', accent: '#8c7bff' },
-    { id: 'aurora', name: 'Аврора', bgId: 'aurora-photo', accent: '#56f0b0' }
+    { id: 'aurora', name: 'Аврора', bgId: 'aurora-photo', accent: '#56f0b0' },
+    { id: 'northern', name: 'Северное сияние', bgId: 'aurora-video', accent: '#2dd4bf' },
+    { id: 'moon-ocean', name: 'Лунный океан', bgId: 'ocean-night', accent: '#22d3ee' },
+    { id: 'golden-autumn', name: 'Золотая осень', bgId: 'autumn-drone', accent: '#f59e0b' },
+    { id: 'magenta-nebula', name: 'Малиновая туманность', bgId: 'nebula-flight', accent: '#f43f5e' },
+    { id: 'neon-tunnel', name: 'Неоновый туннель', bgId: 'neon-tunnel', accent: '#a855f7' },
+    { id: 'mountain-rain', name: 'Дождь в горах', bgId: 'mountain-rain', accent: '#10b981' }
   ];
   const DEFAULT_LOGO = document.querySelector('.brand-logo')?.getAttribute('src') || '';
   const DEFAULT_FAVICON = document.querySelector('link[rel="icon"]')?.getAttribute('href') || DEFAULT_LOGO;
@@ -1367,6 +1492,14 @@ background-color:var(--bg-elevated)}
     bgImage: document.getElementById('bgImage'),
     bgVideo: document.getElementById('bgVideo'),
     brandLogo: document.querySelector('.brand-logo'),
+    mobileLogo: document.getElementById('mobileLogo'),
+    mobileRole: document.getElementById('mobileRole'),
+    mobileSettingsBtn: document.getElementById('mobileSettingsBtn'),
+    mPeriodPrev: document.getElementById('mPeriodPrev'),
+    mPeriodNext: document.getElementById('mPeriodNext'),
+    mPeriodRange: document.getElementById('mPeriodRange'),
+    mPeriodDay: document.getElementById('mPeriodDay'),
+    mobileTabs: document.getElementById('mobileTabs'),
     favicon: document.querySelector('link[rel="icon"]'),
     formTitle: document.getElementById('formTitle'),
     cancelEditBtn: document.getElementById('cancelEditBtn'),
@@ -1495,6 +1628,7 @@ background-color:var(--bg-elevated)}
     archive: [],
     feedView: 'period',
     viewPeriod: getPeriod(),
+    mobileTab: 'journal',
     editingId: null,
     formCategory: 'unban',
     formOutcome: 'unban_ok',
@@ -2250,6 +2384,16 @@ background-color:var(--bg-elevated)}
       : '<p class="hint">Категорий нет.</p>';
 
     els.clearPeriodBtn.disabled = liveEntriesInPeriod(period).length === 0;
+
+    if (els.mPeriodRange) {
+      els.mPeriodRange.textContent = period.rangeLabel;
+    }
+    if (els.mPeriodDay) {
+      els.mPeriodDay.textContent = `отчёт: ${period.reportDay} число`;
+    }
+    if (els.mPeriodNext) {
+      els.mPeriodNext.disabled = period.end >= current.end;
+    }
   }
 
   function normalizeRole(value) {
@@ -2295,6 +2439,9 @@ background-color:var(--bg-elevated)}
     options.push(`<option value="${DELETE_ROLE_VALUE}">Удалить должность…</option>`);
     els.roleSelect.innerHTML = options.join('');
     els.roleSelect.value = ROLE_PRESETS.includes(state.role) ? state.role : CUSTOM_ROLE_VALUE;
+    if (els.mobileRole) {
+      els.mobileRole.textContent = state.role;
+    }
     document.title = `Rose · Отчёт — ${state.role}`;
   }
 
@@ -2583,6 +2730,9 @@ background-color:var(--bg-elevated)}
     if (els.brandLogo) {
       els.brandLogo.src = source;
     }
+    if (els.mobileLogo) {
+      els.mobileLogo.src = source;
+    }
     if (els.settingsLogoPreview) {
       els.settingsLogoPreview.src = source;
     }
@@ -2611,6 +2761,10 @@ background-color:var(--bg-elevated)}
       els.bgVideo.hidden = false;
       const preset = BACKGROUND_PRESETS.find((item) => item.src === background.src);
       els.bgVideo.poster = preset ? preset.thumb : '';
+      els.bgVideo.muted = true;
+      els.bgVideo.loop = true;
+      els.bgVideo.autoplay = true;
+      els.bgVideo.playsInline = true;
       els.bgVideo.src = background.src;
       els.bgVideo.load();
       const playResult = els.bgVideo.play();
@@ -3033,6 +3187,22 @@ background-color:var(--bg-elevated)}
     els.tabAll.setAttribute('aria-selected', String(!isPeriod));
   }
 
+  function setMobileTab(tab) {
+    const valid = ['stats', 'journal', 'form'].includes(tab) ? tab : 'journal';
+    state.mobileTab = valid;
+    const grid = document.querySelector('.report-grid');
+    if (grid) {
+      grid.dataset.mobileTab = valid;
+    }
+    if (els.mobileTabs) {
+      els.mobileTabs.querySelectorAll('[data-mobile-tab]').forEach((button) => {
+        const active = button.dataset.mobileTab === valid;
+        button.classList.toggle('active', active);
+        button.setAttribute('aria-selected', String(active));
+      });
+    }
+  }
+
   function renderAll() {
     renderSidebar();
     renderTabs();
@@ -3176,6 +3346,9 @@ background-color:var(--bg-elevated)}
     renderOutcomeChips(entry.outcome);
     renderFormPhotos();
     updateFormMode();
+    if (window.matchMedia('(max-width: 767px)').matches) {
+      setMobileTab('form');
+    }
     els.entryForm.scrollIntoView({ behavior: 'smooth', block: 'start' });
     window.setTimeout(() => els.title.focus({ preventScroll: true }), 260);
   }
@@ -4279,6 +4452,26 @@ background-color:var(--bg-elevated)}
         renderAll();
       }
     });
+    els.mPeriodPrev.addEventListener('click', () => {
+      state.viewPeriod = shiftPeriod(state.viewPeriod, -1);
+      renderAll();
+    });
+    els.mPeriodNext.addEventListener('click', () => {
+      const next = shiftPeriod(state.viewPeriod, 1);
+      if (next.start <= getPeriod().start) {
+        state.viewPeriod = next;
+        renderAll();
+      }
+    });
+    els.mobileSettingsBtn.addEventListener('click', openSettings);
+    els.mobileTabs.addEventListener('click', (event) => {
+      const button = event.target.closest('[data-mobile-tab]');
+      if (!button) {
+        return;
+      }
+      setMobileTab(button.dataset.mobileTab);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
     els.archiveBtn.addEventListener('click', openArchiveModal);
     els.importBtn.addEventListener('click', openImportModal);
     els.clearPeriodBtn.addEventListener('click', openClearPeriodConfirm);
@@ -4520,6 +4713,7 @@ background-color:var(--bg-elevated)}
     applyBackground();
     renderRole();
     resetForm({ keepSelection: false });
+    setMobileTab(state.mobileTab);
     renderAll();
     bindEvents();
     persistState(true);
